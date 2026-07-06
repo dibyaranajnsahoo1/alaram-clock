@@ -1,0 +1,429 @@
+/* ==========================================================================
+ * Alarm Clock SPA — Global Stylesheet
+ * ========================================================================== */
+
+/* ── Reset & base ─────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    -apple-system, SF UI Text, Helvetica Neue, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  background: #efeff4;
+  color: #000;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 30px 0 60px;
+  -webkit-text-size-adjust: 100%;
+}
+
+#root {
+  width: 320px;
+}
+
+a   { color: #007aff; text-decoration: none; }
+ul  { list-style: none; }
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ── Screen shell ─────────────────────────────────────────────────────── */
+
+
+.screen {
+  width: 320px;
+  background: #efeff4;
+  display: flex;
+  flex-direction: column;
+  min-height: 560px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.18);
+}
+
+/** Alarm-playing screen is entirely black */
+.screen--alarm {
+  background: #000;
+}
+
+/* ── Navbar ───────────────────────────────────────────────────────────── */
+
+.navbar {
+  height: 44px;
+  background: #f7f7f8;
+  border-bottom: 1px solid #c8c7cc;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 56px;
+  flex-shrink: 0;
+}
+
+.navbar__title {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.navbar__btn {
+  position: absolute;
+  top: 0;
+  height: 44px;
+  line-height: 44px;
+  padding: 0 12px;
+  background: none;
+  border: none;
+  font-size: 15px;
+  color: #007aff;
+  white-space: nowrap;
+}
+
+.navbar__btn--left  { left: 0; }
+.navbar__btn--right { right: 0; }
+
+/* ── Toolbar ──────────────────────────────────────────────────────────── */
+
+.toolbar {
+  height: 44px;
+  background: #f7f7f8;
+  border-top: 1px solid #c8c7cc;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-shrink: 0;
+}
+
+.toolbar__btn {
+  font-size: 17px;
+  color: #007aff;
+  background: none;
+  border: none;
+  padding: 0 20px;
+}
+
+.toolbar__btn--active {
+  font-weight: 600;
+}
+
+/* ── Page ─────────────────────────────────────────────────────────────── */
+
+
+.page {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+/** Alarm page — full black background, flex column for button pinning */
+.page--alarm {
+  display: flex;
+  flex-direction: column;
+  background: #000;
+}
+
+/* ── Clock display ────────────────────────────────────────────────────── */
+
+.clock {
+  background: #fff;
+  border-top: 1px solid #c8c7cc;
+  border-bottom: 1px solid #c8c7cc;
+  padding: 50px 10px 40px;
+  text-align: center;
+}
+
+.clock__time {
+  font-size: 52px;
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.clock__period {
+  font-size: 22px;
+  color: #999;
+  margin-left: 4px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.clock__date {
+  display: block;
+  font-size: 20px;
+  color: #999;
+  margin-top: 12px;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+.clock__alarm-label {
+  display: block;
+  font-size: 18px;
+  margin-top: 18px;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+/** Alarm-playing clock — dark theme overrides */
+.clock--alarm {
+  background: #000;
+  border: none;
+  flex: 1;
+  padding-top: 80px;
+  color: #fff;
+}
+
+.clock--alarm .clock__period { color: #888; }
+.clock--alarm .clock__date   { color: #888; }
+.clock--alarm .clock__alarm-label { color: #fff; }
+
+/* ── Alarm list ───────────────────────────────────────────────────────── */
+
+.list {
+  border-top: 1px solid #c8c7cc;
+}
+
+/* ── AlarmItem ────────────────────────────────────────────────────────── */
+
+.alarm-item {
+  background: #fff;
+  border-bottom: 1px solid #c8c7cc;
+  position: relative;
+}
+
+/** Greyed-out state when the alarm is disabled */
+.alarm-item--off {
+  background: #f9f9f9;
+}
+
+.alarm-item--off .alarm-item__time,
+.alarm-item--off .alarm-item__period,
+.alarm-item--off .alarm-item__meta {
+  color: #ccc;
+}
+
+.alarm-item__body {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  min-height: 66px;
+}
+
+.alarm-item__info {
+  flex: 1;
+}
+
+.alarm-item__time {
+  font-size: 36px;
+  font-weight: 200;
+  line-height: 1;
+  color: #000;
+}
+
+.alarm-item__period {
+  font-size: 18px;
+  font-weight: 400;
+  vertical-align: baseline;
+  color: #000;
+}
+
+.alarm-item__meta {
+  display: block;
+  font-size: 13px;
+  color: #999;
+  margin-top: 4px;
+}
+
+.alarm-item__toggle {
+  width: 22px;
+  height: 22px;
+  accent-color: #007aff;
+  flex-shrink: 0;
+}
+
+/** Red ✕ delete button — hidden by default, shown in edit mode */
+.alarm-item__remove {
+  width: 22px;
+  height: 22px;
+  background: #dd0000;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  font-size: 12px;
+  line-height: 22px;
+  text-align: center;
+  display: none;
+  flex-shrink: 0;
+  margin-right: 12px;
+}
+
+/* Edit mode overrides */
+.alarm-item--editing .alarm-item__remove  { display: block; }
+.alarm-item--editing .alarm-item__toggle  { display: none; }
+.alarm-item--editing .alarm-item__body    { cursor: pointer; }
+
+/** Chevron shown on right side in edit mode */
+.alarm-item--editing .alarm-item__body::after {
+  content: "›";
+  font-size: 26px;
+  color: #c8c7cc;
+  margin-left: 8px;
+  line-height: 1;
+}
+
+/* ── Empty state ──────────────────────────────────────────────────────── */
+
+.empty-state {
+  padding: 60px 20px;
+  text-align: center;
+  color: #999;
+  font-size: 16px;
+  background: #fff;
+  border-top: 1px solid #c8c7cc;
+  border-bottom: 1px solid #c8c7cc;
+}
+
+/* ── Add / Edit Form ──────────────────────────────────────────────────── */
+
+.form-section__title {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #6d6d72;
+  padding: 20px 16px 8px;
+}
+
+.form-group {
+  background: #fff;
+  border-top: 1px solid #c8c7cc;
+  border-bottom: 1px solid #c8c7cc;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.form-row:last-child {
+  border-bottom: none;
+}
+
+.form-row__label {
+  font-size: 15px;
+  color: #000;
+}
+
+.form-row input[type="checkbox"],
+.form-row input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #007aff;
+  flex-shrink: 0;
+}
+
+.form-row__text-input {
+  border: none;
+  outline: none;
+  font-size: 15px;
+  color: #007aff;
+  text-align: right;
+  background: transparent;
+  width: 55%;
+  font-family: inherit;
+}
+
+/** Three dropdowns side-by-side for hour / minute / AM·PM */
+.time-picker {
+  display: flex;
+  gap: 8px;
+  padding: 14px 16px;
+}
+
+.time-picker select {
+  flex: 1;
+  height: 38px;
+  font-size: 16px;
+  font-family: inherit;
+  border: 1px solid #c8c7cc;
+  border-radius: 8px;
+  background: #fff;
+  padding: 0 6px;
+  color: #000;
+  -webkit-appearance: auto;
+}
+
+/* ── Action buttons ───────────────────────────────────────────────────── */
+
+.actions {
+  padding: 18px 16px 8px;
+}
+
+.actions--alarm {
+  padding: 24px 16px 32px;
+  border: none;
+}
+
+/** Base button — shared layout */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 13px 10px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: center;
+  margin-bottom: 10px;
+  line-height: 1;
+  transition: opacity 0.15s;
+}
+
+.btn:active {
+  opacity: 0.7;
+}
+
+/** Primary — blue outline */
+.btn--primary {
+  background: #fff;
+  color: #007aff;
+  border: 1.5px solid #007aff;
+}
+
+.screen--alarm .btn--primary {
+  background: transparent;
+  color: #007aff;
+}
+
+/** Danger — red outline (Delete) */
+.btn--danger {
+  background: #fff;
+  color: #cc0000;
+  border: 1.5px solid #cc0000;
+}
+
+/** Ghost — no border, text-only (Stop button) */
+.btn--ghost {
+  background: transparent;
+  color: #007aff;
+  border: none;
+  font-size: 18px;
+}
