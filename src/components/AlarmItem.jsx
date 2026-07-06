@@ -1,7 +1,8 @@
 import React from 'react';
 import { useDispatch } from 'react-redux';
-import { toggleAlarm, deleteAlarm } from '../store/actions/alarmActions';
 import { getRepeatLabel } from '../utils/timeUtils';
+import { toggleAlarm, deleteAlarm } from '../store/actions/alarmActions';
+
 
 const AlarmItem = ({ alarm, editMode, onEditClick }) => {
   const dispatch = useDispatch();

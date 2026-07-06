@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { setScreen, setEditMode } from '../store/actions/alarmActions';
-import { SCREENS } from '../constants';
 import { pad, formatDate } from '../utils/timeUtils';
+import { SCREENS } from '../constants';
+
 
 const ClockScreen = () => {
   const dispatch = useDispatch();

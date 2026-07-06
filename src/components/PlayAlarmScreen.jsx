@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { stopAlarm, snoozeAlarm } from '../store/actions/alarmActions';
 import { pad, formatDate } from '../utils/timeUtils';
+import { stopAlarm, snoozeAlarm } from '../store/actions/alarmActions';
 import SoundEngine from '../utils/SoundEngine';
 
 const PlayAlarmScreen = () => {

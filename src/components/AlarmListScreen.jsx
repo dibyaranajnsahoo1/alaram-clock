@@ -3,8 +3,9 @@ import { useSelector, useDispatch } from 'react-redux';
 import AlarmItem from './AlarmItem';
 import {
   setScreen,
-  setEditingAlarm,
   setEditMode,
+  setEditingAlarm,
+  
 } from '../store/actions/alarmActions';
 import { SCREENS } from '../constants';
 import { sortByUpcoming } from '../utils/timeUtils';

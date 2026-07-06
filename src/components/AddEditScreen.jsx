@@ -4,8 +4,9 @@ import {
   addAlarm,
   updateAlarm,
   deleteAlarm,
-  setScreen,
   setEditMode,
+  setScreen,
+  
 } from '../store/actions/alarmActions';
 import { ALL_DAYS, WEEKDAYS, SOUND_OPTIONS, SCREENS } from '../constants';
 import { pad } from '../utils/timeUtils';
