@@ -5,13 +5,14 @@ import ClockScreen from './components/ClockScreen';
 import AlarmListScreen from './components/AlarmListScreen';
 import AddEditScreen from './components/AddEditScreen';
 import PlayAlarmScreen from './components/PlayAlarmScreen';
+import { SCREENS, ALARM_POLL_INTERVAL_MS } from './constants';
+
 
 import {
   setScreen,
   setPlayingAlarm,
   updateAlarm,
 } from './store/actions/alarmActions';
-import { SCREENS, ALARM_POLL_INTERVAL_MS } from './constants';
 import { to24Hour, getTodayName } from './utils/timeUtils';
 import SoundEngine from './utils/SoundEngine';
 
